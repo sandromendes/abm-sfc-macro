@@ -1,27 +1,182 @@
-\begin{figure}[htbp]
-    \centering
-    \resizebox{\textwidth}{!}{%
-    \begin{tikzpicture}[
-        >=Latex,
-        node distance=0.5cm and 0.95cm,
-        font=\footnotesize\sffamily,
-        box/.style={rectangle, draw=black!85, fill=white, line width=0.65pt, rounded corners=1.5pt, align=left, inner sep=6pt, minimum width=3.4cm},
-        store/.style={rectangle, draw=black!80, fill=black!3, line width=0.65pt, rounded corners=1.5pt, align=left, inner sep=6pt, minimum width=3.2cm},
-        arrow/.style={->, draw=black!85, line width=0.65pt},
-        labelTxt/.style={font=\scriptsize\sffamily, text=black!85, fill=white, inner sep=1.5pt}
-    ]
-        \node[box] (sg) {\textbf{1. \texttt{scenario-generator} ($t_0$)}\\Pydantic/CLI/Web; famílias, firmas\\e regras fiscais iniciais};
-        \node[box, right=of sg] (ee) {\textbf{2. \texttt{economic-engine} (RAM)}\\Laço mensal $t_1 \to t_N$: agentes,\\mercados e \texttt{SFC Ledger} (soma zero)};
-        \node[box, right=of ee] (es) {\textbf{3. \texttt{economic-scenario}}\\Monte Carlo (\textit{ParamSweep} e sementes)\\e gravação paralela em \textit{streaming}};
-        \node[store, below=0.85cm of es] (disk) {\textbf{Artefatos em Disco (Parquet/JSON)}\\\texttt{agents\_t0.parquet}, \texttt{config.json},\\\texttt{metadata.json}, \texttt{metrics.parquet},\\\texttt{snapshots.parquet}};
-        \node[box, left=0.95cm of disk] (ex) {\textbf{4. \texttt{economic-explorer}}\\\textbf{DuckDB} (OLAP direto em disco),\\\textbf{FastAPI} e \textbf{React} ($P_{10}$--$P_{90}$,\\impactos e balanço SFC)};
-        \draw[arrow] (sg.east) -- (ee.west) node[labelTxt, midway, above] {$t_0$};
-        \draw[arrow] (ee.east) -- (es.west) node[labelTxt, midway, above] {RAM};
-        \draw[arrow] (es.south) -- (disk.north) node[labelTxt, midway, right] {\textit{Streaming}};
-        \draw[arrow] (sg.south) |- (disk.west) node[labelTxt, pos=0.75, above] {\texttt{agents\_t0.parquet}};
-        \draw[arrow] (disk.west) -- (ex.east) node[labelTxt, midway, above] {OLAP};
-    \end{tikzpicture}%
+\documentclass[tikz, border=14pt]{standalone}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, shapes.geometric}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\sffamily\footnotesize,
+    % Estilos de blocos
+    stage/.style={
+        rectangle,
+        draw=teal!75!black,
+        fill=teal!5,
+        line width=0.9pt,
+        rounded corners=3pt,
+        align=left,
+        inner sep=7pt,
+        text width=4.8cm,
+        minimum height=2.45cm
+    },
+    hybrid/.style={
+        rectangle,
+        draw=violet!75!black,
+        fill=violet!5,
+        line width=0.85pt,
+        rounded corners=3pt,
+        align=left,
+        inner sep=7pt,
+        text width=4.8cm,
+        minimum height=2.25cm
+    },
+    store/.style={
+        rectangle,
+        draw=black!80,
+        fill=black!4,
+        line width=0.9pt,
+        rounded corners=3pt,
+        align=left,
+        inner sep=7pt,
+        text width=4.8cm,
+        minimum height=2.25cm
+    },
+    explorer/.style={
+        rectangle,
+        draw=blue!75!black,
+        fill=blue!5,
+        line width=0.9pt,
+        rounded corners=3pt,
+        align=left,
+        inner sep=7pt,
+        text width=4.8cm,
+        minimum height=2.25cm
+    },
+    % Setas
+    flow/.style={
+        ->,
+        draw=black!85,
+        line width=0.85pt
+    },
+    hflow/.style={
+        ->,
+        draw=violet!80!black,
+        line width=0.8pt,
+        dashed
+    },
+    lbl/.style={
+        font=\sffamily\scriptsize,
+        text=black!90,
+        fill=white,
+        inner sep=2pt
+    },
+    hlbl/.style={
+        font=\sffamily\scriptsize,
+        text=violet!85!black,
+        fill=white,
+        inner sep=2pt
     }
-    \caption{Síntese arquitetural do protótipo: geração inicial ($t_0$), simulação mensal em memória sob \texttt{SFC Ledger}, orquestração em \textit{streaming} e consulta analítica via \textbf{DuckDB}.}
-    \label{fig:arquitetura_sintetica}
-\end{figure}
+]
+
+    % =========================================================
+    % LINHA 1: PIPELINE PRINCIPAL DE SIMULAÇÃO
+    % =========================================================
+    \node[stage] (sg) {
+        \textbf{1. \texttt{scenario-generator} ($t_0$)}\\[3pt]
+        Contratos \textbf{Pydantic} (CLI / Web)\\
+        $\bullet$ \texttt{HouseholdGenerator} (Log-Normal/Pareto, $\text{MPC}_h$)\\
+        $\bullet$ \texttt{FirmGenerator} (PME/Grande, Ind./Serv./Com., I-O)\\
+        $\bullet$ \texttt{GovernmentConfig} (tributos, transferências, SM)
+    };
+
+    \node[stage, right=1.35cm of sg] (ee) {
+        \textbf{2. \texttt{economic-engine} (RAM: $t_1 \to t_N$)}\\[3pt]
+        \texttt{SimulationRunner} $\cdot$ 5 setores (\texttt{H, F, G, B, W})\\
+        $\bullet$ Mercados de Bens, Trabalho, Crédito e Câmbio\\
+        $\bullet$ \texttt{SubstreamRNGPool} (\texttt{SeedSequence}/\texttt{PCG64} + CRN)\\
+        $\bullet$ \texttt{SFCLedger} (soma zero) \& \texttt{ImpactDecomposer}
+    };
+
+    \node[stage, right=1.35cm of ee] (es) {
+        \textbf{3. \texttt{economic-scenario} (Paralelo)}\\[3pt]
+        \texttt{ExperimentOrchestrator} (multi-core)\\
+        $\bullet$ \textit{ParamSweep} \& \textit{Seed Variation} (CRN pareado)\\
+        $\bullet$ \textit{Streaming Parquet Writer} (\texttt{zstd})\\
+        $\bullet$ Auditoria de $\varepsilon_{\text{SFC}}$ e \texttt{sfc\_violations\_count}
+    };
+
+    % =========================================================
+    % LINHA 2: CAMADA HÍBRIDA, PERSISTÊNCIA E EXPLORAÇÃO OLAP
+    % =========================================================
+    \node[hybrid, below=1.45cm of sg] (ai) {
+        \textbf{Camadas Híbridas (Opcional / Paralelo)}\\[3pt]
+        $\bullet$ \textbf{EINNs (PyTorch):} LSTM / TFT com \textit{Economic-Informed Loss}\\
+        $\bullet$ \textbf{Agentes LLM (Ollama/vLLM):} expectativas e narrativas\\
+        {\scriptsize\textit{Isolados da liquidação contábil do \texttt{SFCLedger}}}
+    };
+
+    \node[store, below=1.45cm of ee] (disk) {
+        \textbf{Artefatos em Disco (\texttt{results/<exp\_id>/})}\\[3pt]
+        $\bullet$ \texttt{agents\_t0.parquet} \& \texttt{config.json} (estado $t_0$)\\
+        $\bullet$ \texttt{metadata.json} (sementes, hashes, auditoria SFC)\\
+        $\bullet$ \texttt{metrics.parquet} \& \texttt{snapshots.parquet} (\texttt{zstd})
+    };
+
+    \node[explorer, below=1.45cm of es] (ex) {
+        \textbf{4. \texttt{economic-explorer} (OLAP / UI)}\\[3pt]
+        $\bullet$ \textbf{DuckDB} (consulta vetorizada direta em Parquet)\\
+        $\bullet$ \textbf{FastAPI}: \texttt{/analytics}, \texttt{/impact-analysis}, \texttt{/monte-carlo}\\
+        $\bullet$ \textbf{React}: \texttt{MonteCarloChart}, \texttt{PolicyImpactPanel}, \texttt{SFCBalanceView}
+    };
+
+    % =========================================================
+    % CONEXÕES LIMPAS (SEM CRUZAMENTO DE SETAS)
+    % =========================================================
+    % Linha 1 horizontal
+    \draw[flow] (sg.east) -- (ee.west)
+        node[lbl, midway, above=2pt] {Estado $t_0$ (RAM)};
+
+    \draw[flow] (ee.east) -- (es.west)
+        node[lbl, midway, above=2pt] {Fluxos \& Estados};
+
+    % Verticais da Linha 1 para Linha 2
+    \draw[hflow] (sg.south) -- (ai.north)
+        node[hlbl, midway, right=2pt] {Parâmetros / Priors};
+
+    \draw[flow] (ee.south) -- (disk.north)
+        node[lbl, midway, right=2pt] {Auditoria SFC \& Impactos};
+
+    % Do Stage 1 para o Disco (rota limpa pela borda inferior-esquerda do Disco)
+    \draw[flow] ([xshift=1.4cm]sg.south) -- ++(0,-0.55) -| ([xshift=-1.4cm]disk.north)
+        node[lbl, pos=0.25, above=1pt] {\texttt{agents\_t0.parquet}};
+
+    % Do Stage 3 para o Disco (rota limpa pela borda superior-direita do Disco)
+    \draw[flow] ([xshift=-1.4cm]es.south) -- ++(0,-0.55) -| ([xshift=1.4cm]disk.north)
+        node[lbl, pos=0.25, above=1pt] {\textit{Streaming} (\texttt{zstd})};
+
+    % Linha 2 horizontal
+    \draw[hflow] (ai.east) -- (disk.west)
+        node[hlbl, midway, above=2pt] {Séries / Relatórios};
+
+    \draw[flow] (disk.east) -- (ex.west)
+        node[lbl, midway, above=2pt] {SQL / Parquet};
+
+    % =========================================================
+    % LEGENDA COMPACTA
+    % =========================================================
+    \node[draw=gray!50, fill=gray!4, rounded corners=2pt, inner sep=6pt, font=\sffamily\scriptsize, below=0.65cm of disk] {
+        \tikz{\draw[flow] (0,0) -- (0.7,0);} Fluxo Determinístico e Colunar em Disco \qquad
+        \tikz{\draw[hflow] (0,0) -- (0.7,0);} Acoplamento Híbrido (EINNs / LLMs) \qquad
+        \textbf{RAM:} passo mensal sem I/O \qquad
+        \textbf{OLAP:} leitura direta via DuckDB
+    };
+
+\end{tikzpicture}
+
+\end{document}
