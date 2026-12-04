@@ -1,4 +1,3 @@
-```markdown
 # `abm-sfc-macro`: Ambiente Macroeconômico Virtual Controlado Híbrido (ABM + SFC + SDE + EINNs + LLMs)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.0000000.svg)](https://doi.org/10.5281/zenodo.0000000)
@@ -301,6 +300,3 @@ Caso utilize este código, a arquitetura metodológica ou os artefatos experimen
 
 * O **código-fonte** deste repositório é distribuído sob os termos da licença **MIT** (ou Apache 2.0, conforme arquivo `LICENSE`).
 * O **manuscrito científico, diagramas e documentação** em `paper/` são disponibilizados sob a licença **Creative Commons Attribution 4.0 International (CC BY 4.0)**, permitindo reutilização e adaptação mediante atribuição explícita ao autor e ao DOI correspondente.
-
-```
-
