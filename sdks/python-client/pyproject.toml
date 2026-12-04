@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "abm-sfc-python-client"
+version = "0.1.0"
+description = "Cliente Python para interacao com os servicos e simulacoes do abm-sfc-macro"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "José Sandro Rogério Mendes de Araújo" }
+]
+dependencies = [
+    "httpx>=0.27",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/abm_sfc_client"]

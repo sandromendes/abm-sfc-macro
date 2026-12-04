@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "economic-scenario"
+name = "economic-scenario-lib"
 version = "0.1.0"
 description = "Orquestração de cenários contrafactuais, réplicas Monte Carlo (CRN) e decomposição de impacto ABM-SFC"
 readme = "README.md"
@@ -13,9 +13,9 @@ dependencies = [
     "numpy>=1.26.0",
     "pydantic>=2.7.0",
     "pyarrow>=15.0.0",
-    "contracts",
-    "io-utils",
-    "sfc-core",
+    "abm-sfc-contracts",
+    "abm-sfc-io-utils",
+    "abm-sfc-core",
 ]
 
 [project.optional-dependencies]

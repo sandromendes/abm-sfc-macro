@@ -8,7 +8,7 @@ from typing import Any, Dict, List, Tuple
 from contracts.schemas import ExperimentMetadata, METRICS_SCHEMA, SNAPSHOTS_SCHEMA, ScenarioConfig, ShockSpec, SweepConfig
 from economic_engine.engine import InMemoryABMSFCEngine
 from io_utils.parquet_io import StreamingParquetSink
-from io_utils.seeds import derive_scenario_seeds
+from io_utils import derive_scenario_seeds
 
 
 def _execute_single_trajectory(args: Tuple[Dict[str, Any], Dict[str, Any], int, str | None, str, int]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], float]:

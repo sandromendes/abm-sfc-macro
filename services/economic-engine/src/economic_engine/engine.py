@@ -8,7 +8,7 @@ import numpy as np
 import pyarrow.parquet as pq
 
 from contracts.schemas import EmploymentStatus, FirmSize, ScenarioConfig, Sector, ShockSpec
-from io_utils.seeds import make_rng
+from io_utils import make_rng
 from sfc_core.ledger import SFCLedger
 
 

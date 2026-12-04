@@ -15,7 +15,7 @@ from contracts.schemas import (
     Sector,
 )
 from io_utils.parquet_io import write_table_atomic
-from io_utils.seeds import make_rng
+from io_utils import make_rng
 
 
 def _sample_lognormal_pareto_income(

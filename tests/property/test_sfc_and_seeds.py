@@ -7,7 +7,7 @@ import pyarrow.parquet as pq
 from contracts.schemas import ScenarioConfig, ShockSpec, SweepConfig
 from economic_engine.engine import InMemoryABMSFCEngine
 from economic_scenario.runner import run_experiment_sweep
-from io_utils.seeds import derive_scenario_seeds
+from io_utils import derive_scenario_seeds
 from scenario_generator.generator import generate_t0_state
 
 
