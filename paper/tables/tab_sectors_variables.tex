@@ -1,0 +1,17 @@
+\begin{table}[ht]
+\centering
+\caption{Mapeamento de Setores Institucionais, Fluxos e Variáveis de Estado no Modelo ABM + SFC}
+\label{tab:variaveis}
+\small
+\begin{tabular}{@{}p{2.9cm}p{3.6cm}p{3.6cm}p{3.8cm}@{}}
+\toprule
+\textbf{Setor Institucional} & \textbf{Principais Entradas} & \textbf{Principais Saídas} & \textbf{Variáveis de Estado e Atributos} \\
+\midrule
+Famílias ($H$) & Salários formais/informais, remuneração de capital, juros, transferências ($TR_t$) & Consumo ($C_t$), impostos diretos/indiretos, poupança ($S^h_t$) & Renda assimétrica (Log-Normal/Pareto), $\text{MPC}_h$, condição formal/informal/desemprego, riqueza ($W^h_t$) \\
+Firmas ($F$) & Receitas de vendas ($C_t, I_t, G_t, X_t$), crédito ($CR_t$) & Folha salarial, insumos intermediários, tributos, importações ($M^{imp}_t$), juros/dividendos & Porte (PME vs. Grande), setor (Comércio, Serviços, Indústria), caixa base, capital ($K_t$), PTF ($A_t$) \\
+Governo ($G$) & Tributos (renda, consumo, produção), emissão de dívida ($\Delta D_{gov}$) & Gastos/compras públicas ($G_t$), transferências/benefícios ($TR_t$), serviço da dívida & Dívida pública ($D_{gov}$), resultado fiscal, parâmetros de salário mínimo e alíquotas \\
+Sistema Financeiro ($B$) & Depósitos de famílias e firmas, liquidez/reservas & Concessão de crédito ($CR_t$), pagamento de juros, aplicações & Taxa básica de juros ($i_t$), oferta monetária ($M_t$), exposição a crédito e liquidez \\
+Setor Externo ($W$) & Importações domésticas ($E_t P^*_t M^{imp}_t$), saídas de capital & Exportações ($P_t X_t$), entradas de capital ($CF_t$) & Taxa de câmbio ($E_t$), reservas internacionais ($R^*_t$), saldo em conta corrente \\
+\bottomrule
+\end{tabular}
+\end{table}    

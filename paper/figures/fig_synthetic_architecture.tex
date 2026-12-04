@@ -1,0 +1,86 @@
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        >=Latex,
+        node distance=0.5cm and 0.95cm,
+        font=\footnotesize\sffamily,
+        box/.style={
+            rectangle,
+            draw=black!85,
+            fill=white,
+            line width=0.65pt,
+            rounded corners=1.5pt,
+            align=left,
+            inner sep=6pt,
+            minimum width=3.4cm
+        },
+        store/.style={
+            rectangle,
+            draw=black!80,
+            fill=black!3,
+            line width=0.65pt,
+            rounded corners=1.5pt,
+            align=left,
+            inner sep=6pt,
+            minimum width=3.2cm
+        },
+        arrow/.style={
+            ->,
+            draw=black!85,
+            line width=0.65pt
+        },
+        labelTxt/.style={
+            font=\scriptsize\sffamily,
+            text=black!85,
+            fill=white,
+            inner sep=1.5pt
+        }
+    ]
+
+        % Estágios principais
+        \node[box] (sg) {
+            \textbf{1. \texttt{scenario-generator} ($t_0$)}\\
+            Pydantic/CLI/Web; famílias, firmas\\
+            e regras fiscais iniciais
+        };
+
+        \node[box, right=of sg] (ee) {
+            \textbf{2. \texttt{economic-engine} (RAM)}\\
+            Laço mensal $t_1 \to t_N$: agentes,\\
+            mercados e \texttt{SFC Ledger} (soma zero)
+        };
+
+        \node[box, right=of ee] (es) {
+            \textbf{3. \texttt{economic-scenario}}\\
+            Monte Carlo (\textit{ParamSweep} e sementes)\\
+            e gravação paralela em \textit{streaming}
+        };
+
+        % Artefatos e exploração analítica
+        \node[store, below=0.85cm of es] (disk) {
+            \textbf{Artefatos em Disco (Parquet/JSON)}\\
+            \texttt{agents\_t0.parquet}, \texttt{config.json},\\
+            \texttt{metadata.json}, \texttt{metrics.parquet},\\
+            \texttt{snapshots.parquet}
+        };
+
+        \node[box, left=0.95cm of disk] (ex) {
+            \textbf{4. \texttt{economic-explorer}}\\
+            \textbf{DuckDB} (OLAP direto em disco),\\
+            \textbf{FastAPI} e \textbf{React} ($P_{10}$--$P_{90}$,\\
+            impactos e balanço SFC)
+        };
+
+        % Conexões
+        \draw[arrow] (sg.east) -- (ee.west) node[labelTxt, midway, above] {$t_0$};
+        \draw[arrow] (ee.east) -- (es.west) node[labelTxt, midway, above] {RAM};
+        \draw[arrow] (es.south) -- (disk.north) node[labelTxt, midway, right] {\textit{Streaming}};
+        \draw[arrow] (sg.south) |- (disk.west) node[labelTxt, pos=0.75, above] {\texttt{agents\_t0.parquet}};
+        \draw[arrow] (disk.west) -- (ex.east) node[labelTxt, midway, above] {OLAP};
+
+    \end{tikzpicture}%
+    }
+    \caption{Síntese arquitetural do protótipo: geração inicial ($t_0$), simulação mensal em memória sob \texttt{SFC Ledger}, orquestração em \textit{streaming} e consulta analítica via \textbf{DuckDB}.}
+    \label{fig:arquitetura_sintetica}
+\end{figure}

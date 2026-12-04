@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abm-sfc-io-utils"
+version = "0.1.0"
+description = "Utilitários de I/O, persistência, hashing e registro de sementes determinísticas do ecossistema ABM-SFC"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26.0",
+    "pyarrow>=16.0.0",
+    "abm-sfc-contracts",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["io_utils*"]

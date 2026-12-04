@@ -1,0 +1,64 @@
+{
+  "scenarios_catalog": [
+    {
+      "scenario_id": "scn_minimum_wage_shock",
+      "name": "Elevacao Real do Salario Minimo e Formalizacao",
+      "category": "labor_and_distribution",
+      "description": "Aumento real do piso salarial com impacto imediato na renda de base, na informalidade e nos custos de folha das PMEs.",
+      "overrides": {
+        "labor_market.minimum_wage": 1750.0,
+        "labor_market.wage_adjustment_speed": 0.22,
+        "labor_market.base_informality_rate": 0.31,
+        "population.mpc_base": 0.76
+      }
+    },
+    {
+      "scenario_id": "scn_fiscal_consolidation",
+      "name": "Consolidacao Fiscal e Contencao de Gastos",
+      "category": "fiscal_policy",
+      "description": "Reducao de compras publicas e transferencias com estabilidade tributaria, avaliando multiplicador negativo e efeitos induzidos.",
+      "overrides": {
+        "fiscal_and_financial.government_spending_monthly": 36000.0,
+        "fiscal_and_financial.transfer_budget_monthly": 14000.0,
+        "fiscal_and_financial.consumption_tax_rate": 0.14
+      }
+    },
+    {
+      "scenario_id": "scn_io_supply_bottleneck",
+      "name": "Gargalo de Insumos Industriais e Pressao de Custos",
+      "category": "input_output_shock",
+      "description": "Aumento da dependencia de insumos industriais e de custos unitarios/mark-up, propagando efeitos indiretos via cadeia IO.",
+      "overrides": {
+        "firms.base_markup": 0.30,
+        "firms.initial_firm_inventory_months_sales": 0.65,
+        "io_matrix.INDUSTRIA.INDUSTRIA": 0.28,
+        "io_matrix.COMERCIO.INDUSTRIA": 0.24,
+        "io_matrix.SERVICOS.INDUSTRIA": 0.12
+      }
+    },
+    {
+      "scenario_id": "scn_inequality_liquidity_squeeze",
+      "name": "Concentracao de Renda e Restricao de Liquidez",
+      "category": "distributional_and_credit",
+      "description": "Cauda de Pareto mais pesada (menor alpha), menor liquidez inicial das familias e maior spread de credito para PMEs.",
+      "overrides": {
+        "population.pareto_alpha": 1.85,
+        "population.pareto_quantile_threshold": 0.80,
+        "population.initial_household_cash_months_income": 0.9,
+        "population.mpc_max": 0.98,
+        "firms.pme_credit_spread": 0.011
+      }
+    },
+    {
+      "scenario_id": "scn_open_economy_external_shock",
+      "name": "Abertura Externa com Choque Cambial/Financeiro",
+      "category": "external_and_monetary",
+      "description": "Habilitacao do setor EXTERNAL com elevacao de juros mensais e maior sensibilidade financeira.",
+      "overrides": {
+        "fiscal_and_financial.enable_external_sector": true,
+        "fiscal_and_financial.base_interest_rate_monthly": 0.014,
+        "firms.large_credit_spread": 0.0035
+      }
+    }
+  ]
+}

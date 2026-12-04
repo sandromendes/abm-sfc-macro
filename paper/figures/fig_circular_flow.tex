@@ -1,0 +1,109 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    >=Stealth,
+    scale=0.90,
+    transform shape,
+    font=\sffamily,
+    sector/.style={
+        rectangle,
+        rounded corners=3pt,
+        draw=teal!75!black,
+        fill=teal!6,
+        line width=1.1pt,
+        minimum width=3.5cm,
+        minimum height=1.35cm,
+        align=center,
+        font=\sffamily\bfseries\small
+    },
+    market/.style={
+        rectangle,
+        rounded corners=3pt,
+        draw=red!70!black,
+        fill=red!5,
+        line width=1.1pt,
+        minimum width=3.6cm,
+        minimum height=1.25cm,
+        align=center,
+        font=\sffamily\bfseries\small
+    },
+    money/.style={
+        ->,
+        draw=violet!80!black,
+        line width=1.15pt
+    },
+    real/.style={
+        ->,
+        draw=orange!85!black,
+        line width=1.15pt,
+        dashed
+    },
+    flowlabel/.style={
+        font=\sffamily\scriptsize,
+        fill=white,
+        inner sep=1.5pt,
+        align=center
+    }
+]
+
+    \node[market] (goods) at (0, 5.2) {Mercado de Bens\\e Serviços};
+    \node[market] (factors) at (0, -5.2) {Mercado de Fatores\\de Produção};
+    \node[sector] (households) at (-6.0, 0) {Famílias\\(\texttt{HOUSEHOLDS})};
+    \node[sector] (firms) at (6.0, 0) {Empresas\\(\texttt{FIRMS})};
+
+    \node[sector] (bank) at (0, 2.2) {Sistema Financeiro\\(\texttt{BANK})};
+    \node[sector] (gov) at (0, -0.3) {Governo\\(\texttt{GOVERNMENT})};
+    \node[sector] (ext) at (0, -2.7) {Setor Externo\\(\texttt{EXTERNAL})};
+
+    \draw[money] (households.north) to[out=90, in=180]
+        node[flowlabel, above left=1pt] {Despesas de Consumo ($C$)} (goods.west);
+    \draw[real] ([xshift=6pt]households.north) to[out=80, in=192]
+        node[flowlabel, below right=1pt] {Bens e Serviços} ([yshift=-6pt]goods.west);
+
+    \draw[money] (goods.east) to[out=0, in=90]
+        node[flowlabel, above right=1pt] {Receita de Vendas} (firms.north);
+    \draw[real] ([yshift=-6pt]goods.east) to[out=-12, in=100]
+        node[flowlabel, below left=1pt] {Oferta de Bens} ([xshift=-6pt]firms.north);
+
+    \draw[money] (firms.south) to[out=-90, in=0]
+        node[flowlabel, below right=1pt] {Salários, Juros,\\Aluguéis e Lucros} (factors.east);
+    \draw[real] ([xshift=-6pt]firms.south) to[out=-100, in=12]
+        node[flowlabel, above left=1pt] {Demanda de Fatores} ([yshift=6pt]factors.east);
+
+    \draw[money] (factors.west) to[out=180, in=-90]
+        node[flowlabel, below left=1pt] {Renda das Famílias ($Y$)} (households.south);
+    \draw[real] ([yshift=6pt]factors.west) to[out=168, in=-80]
+        node[flowlabel, above right=1pt] {Trabalho e Capital} ([xshift=6pt]households.south);
+
+    \draw[money] ([yshift=6pt]households.east) to[out=25, in=180]
+        node[flowlabel, above] {Poupança ($S$)} (bank.west);
+    \draw[money] (bank.east) to[out=0, in=155]
+        node[flowlabel, above] {Crédito / Investimento ($I$)} ([yshift=6pt]firms.west);
+
+    \draw[money] ([yshift=-2pt]households.east) --
+        node[flowlabel, above] {Impostos ($T_h$)} ([yshift=3pt]gov.west);
+    \draw[money] ([yshift=-5pt]gov.west) --
+        node[flowlabel, below] {Transferências ($Tr$)} ([yshift=-10pt]households.east);
+
+    \draw[money] ([yshift=-2pt]firms.west) --
+        node[flowlabel, above] {Impostos ($T_f$)} ([yshift=3pt]gov.east);
+    \draw[money] ([yshift=-5pt]gov.east) --
+        node[flowlabel, below] {Compras Públicas ($G$)} ([yshift=-10pt]firms.west);
+
+    \draw[money] ([yshift=-18pt]households.east) to[out=-25, in=180]
+        node[flowlabel, below left] {Importações ($M$)} (ext.west);
+    \draw[money] (ext.east) to[out=0, in=-155]
+        node[flowlabel, below right] {Exportações ($X$)} ([yshift=-18pt]firms.west);
+
+    \node[draw=gray!50, fill=gray!4, rounded corners=2pt, inner sep=5pt, font=\sffamily\scriptsize]
+        at (0, -6.75) {
+        \tikz{\draw[money] (0,0) -- (0.7,0);} Fluxos Monetários (Contrapartidas SFC) \qquad
+        \tikz{\draw[real] (0,0) -- (0.7,0);} Fluxos Reais (Bens, Serviços e Fatores) \qquad
+        \tikz{\draw[sector, minimum width=0.35cm, minimum height=0.22cm] (0,0) rectangle (0.35,0.22);} Setores Institucionais \qquad
+        \tikz{\draw[market, minimum width=0.35cm, minimum height=0.22cm] (0,0) rectangle (0.35,0.22);} Mercados
+    };
+
+\end{tikzpicture}
+\caption{Fluxo circular de renda completo em economia aberta de cinco setores institucionais (\texttt{HOUSEHOLDS}, \texttt{FIRMS}, \texttt{GOVERNMENT}, \texttt{BANK} e \texttt{EXTERNAL}), destacando a dualidade entre fluxos monetários e reais auditada pelo livro-razão \textit{Stock-Flow Consistent} (\texttt{SFCLedger}).}
+\label{fig:fluxo-circular-cinco-setores}
+\end{figure}

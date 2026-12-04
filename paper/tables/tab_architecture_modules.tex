@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+    \centering
+    \caption{Síntese arquitetural dos módulos, contratos de dados e garantias operacionais do protótipo.}
+    \label{tab:arquitetura_modulos}
+    \small
+    \begin{tabular}{@{}p{2.9cm}p{2.3cm}p{3.6cm}p{4.5cm}@{}}
+        \toprule
+        \textbf{Módulo / Camada} & \textbf{Execução} & \textbf{Entradas / Saídas} & \textbf{Garantia Estrutural e Papel} \\
+        \midrule
+        \texttt{scenario-generator} & Local / Batch ($t_0$) & \textbf{Saída:} \texttt{agents\_t0.parquet}, \texttt{config.json} & Síntese determinística por semente com renda assimétrica, porte/setor de firmas e regras fiscais. \\
+        \texttt{economic-engine} & Em memória (RAM, $t_1 \to t_N$) & \textbf{Entrada:} \texttt{agents\_t0.parquet} \newline \textbf{Saída:} estados e fluxos em RAM & Dinâmica mensal ABM + insumo-produto sob auditoria contábil de soma zero do \texttt{SFC Ledger}. \\
+        \texttt{economic-scenario} & Paralelo / \textit{Streaming} & \textbf{Saída:} \texttt{metadata.json}, \texttt{metrics.parquet}, \texttt{snapshots.parquet} & Exploração de incerteza via \textit{ParamSweep} e \textit{Seed Variation} com gravação colunar contínua. \\
+        \texttt{economic-explorer} & OLAP em disco + API/UI & \textbf{Entrada:} artefatos Parquet \newline \textbf{Saída:} JSON / painéis & Consulta vetorizada via \textbf{DuckDB} sem carregar tudo na RAM; exposição de bandas $P_{10}$--$P_{90}$ e impactos. \\
+        Redes Neurais \& Agentes LLM & Treino / Inferência & \textbf{Entrada:} séries / narrativas \newline \textbf{Saída:} previsões / diagnósticos & Penalização de desvios contábeis na \textit{loss} (\textbf{PyTorch}) e análise qualitativa isolada do livro-razão SFC. \\
+        \bottomrule
+    \end{tabular}
+\end{table}

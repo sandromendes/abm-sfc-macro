@@ -1,0 +1,24 @@
+\section{Resultados Preliminares e Validação Estrutural}
+
+No estágio atual de desenvolvimento e consolidação da plataforma, os resultados obtidos concentram-se na verificação da integridade arquitetural, na auditoria contábil estoque-fluxo, na reprodutibilidade estocástica e na validade operacional da decomposição de impactos em ambiente virtual controlado. Essa etapa de validação estrutural constitui pré-requisito metodológico indispensável antes da execução e compilação estatística das baterias empíricas em larga escala, assegurando que eventuais padrões observados nas futuras simulações decorram efetivamente dos mecanismos econômicos modelados, e não de artefatos numéricos, vazamentos contábeis ou inconsistências de implementação.
+
+\subsection{Consistência Contábil Estoque-Fluxo e Verificação Arquitetural}
+
+A execução integrada dos quatro pacotes desacoplados (\texttt{contracts}, \texttt{io\_utils}, \texttt{sfc\_core} e \texttt{economic\_scenario}) demonstrou a viabilidade operacional do ciclo de simulação em memória com persistência colunar atômica ao final dos experimentos. Nos testes de verificação funcional e de estresse contábil conduzidos sobre o motor de simulação mensal ($t_1 \to t_N$), observaram-se três propriedades estruturais centrais:
+
+\begin{itemize}
+    \item \textbf{Fechamento Contábil de Soma Zero (\texttt{SFCLedger}):} Em todas as trajetórias simuladas sob regras simétricas de transferência entre os cinco setores institucionais (\texttt{HOUSEHOLDS}, \texttt{FIRMS}, \texttt{GOVERNMENT}, \texttt{BANK} e \texttt{EXTERNAL}), o desequilíbrio líquido absoluto máximo permaneceu estritamente abaixo da tolerância numérica configurada ($\varepsilon_{\text{SFC}} \le 10^{-8}$), resultando em contagem nula de violações contábeis (\texttt{sfc\_violations\_count = 0}). Simultaneamente, os testes de injeção deliberada de assimetrias confirmaram a capacidade do motor de detectar e interromper imediatamente lançamentos não balanceados.
+    \item \textbf{Determinismo Estocástico e Isolamento de Subfluxos:} O particionamento hierárquico de sementes via \texttt{SeedSequence} e geradores \texttt{PCG64} (\texttt{SubstreamRNGPool}) assegurou reprodutibilidade bit a bit entre execuções repetidas com a mesma semente mestra (\texttt{master\_seed}), mantendo independência estatística entre os canais estocásticos de trabalho (\texttt{labor}), consumo (\texttt{consumption}), encadeamentos produtivos (\texttt{io}) e crédito (\texttt{credit}). Sob o regime de Números Aleatórios Comuns (\textit{Common Random Numbers}, CRN), o pareamento entre cenários contrafactuais eliminou ruídos espúrios de amostragem.
+    \item \textbf{Exatidão da Decomposição Telescópica:} A avaliação pareada por meio do \texttt{ImpactDecomposer} e do controle seletivo de canais (\texttt{ChannelLockContext}) confirmou o fechamento aditivo entre variação total e parcelas de transmissão ($\Delta y^{\text{total}} = \Delta y^{\text{dir}} + \Delta y^{\text{ind}} + \Delta y^{\text{induz}}$), com erro residual de identidade compatível com a precisão de ponto flutuante e devidamente auditado nos metadados de saída (\texttt{metadata.json}).
+\end{itemize}
+
+\subsection{Estrutura Reservada para Compilação Empírica e Análise dos Cenários}
+
+Com a infraestrutura computacional validada e o pipeline de persistência colunar (\texttt{metrics.parquet}, \texttt{snapshots.parquet} e \texttt{metadata.json}) operacional, a etapa subsequente da pesquisa destina-se à execução sistemática do catálogo de cenários contrafactuais e à análise estatística das distribuições de Monte Carlo via consultas OLAP em DuckDB. Para orientar a futura compilação dos dados experimentais, a Tabela~\ref{tab:estrutura-resultados-futuros} sintetiza as dimensões analíticas, métricas-alvo e critérios de avaliação previstos para o estudo empírico completo.
+
+\input{tables/tab_results_matrix}
+\FloatBarrier
+
+\subsection{Síntese Preliminar e Horizonte de Análise}
+
+Os resultados obtidos até o presente momento demonstram que o acoplamento entre modelagem baseada em agentes heterogêneos e contabilidade \textit{Stock-Flow Consistent} pode ser executado com rigor auditável, rastreabilidade integral de sementes e separação limpa entre simulação em memória e análise colunar pós-execução. Permanecem em aberto, para a fase seguinte de compilação empírica, a parametrização fina com microdados e contas regionais ou nacionais, a mensuração comparativa da acurácia preditiva das Redes Neurais Informadas pela Economia (EINNs) frente aos modelos estruturais de referência e a interpretação substantiva dos multiplicadores setoriais e distributivos em cenários concretos de política pública.

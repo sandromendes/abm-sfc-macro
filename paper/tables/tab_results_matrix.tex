@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{Matriz estrutural reservada para a compilação e análise dos resultados experimentais em escala completa (dados empíricos a serem preenchidos após a execução das baterias de Monte Carlo).}
+\label{tab:estrutura-resultados-futuros}
+\small
+\begin{tabular}{p{3.4cm} p{4.2cm} p{4.2cm} p{2.6cm}}
+\toprule
+\textbf{Eixo Experimental} & \textbf{Cenários / Regimes Avaliados} & \textbf{Indicadores e Métricas Compiladas} & \textbf{Status} \\
+\midrule
+Calibração e \textit{Backtesting} (\textit{Walk-Forward}) & Linha de base calibrada vs. benchmarks VAR, BVAR e DSGE linearizado & RMSE, MAE, CRPS, aderência contábil e estabilidade dinâmica fora da amostra & \textit{Em preparação} \\
+\midrule
+Choques Fiscais, Salariais e de Crédito & Reajuste do salário mínimo, consolidação fiscal, transferências e crédito a PMEs & Produto agregado, emprego formal/informal, massa salarial, inflação ($\pi_t$) e dívida pública & \textit{Em preparação} \\
+\midrule
+Decomposição Telescópica de Impactos & Trajetórias pareadas sob CRN com bloqueio seletivo de canais (\texttt{ChannelLockContext}) & Participação percentual dos efeitos direto, indireto (insumo-produto) e induzido & \textit{Infraestrutura validada} \\
+\midrule
+Estresse de Expectativas via LLMs & Regras numéricas vs. agentes cognitivos LLM sob sinalização ambígua e choques narrativos & Dispersão de expectativas, propensão a consumir, investimento e histerese & \textit{Em preparação} \\
+\midrule
+Robustez Estocástica (Monte Carlo Multi-Semente) & Varredura paramétrica (\textit{ParamSweep}) e múltiplas réplicas ($M \ge 30$) & Mediana ($P_{50}$), intervalos interquantílicos ($P_{10}$--$P_{90}$) e risco de cauda & \textit{Infraestrutura validada} \\
+\bottomrule
+\end{tabular}
+\end{table}

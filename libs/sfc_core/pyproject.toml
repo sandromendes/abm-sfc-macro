@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abm-sfc-core"
+version = "0.1.0"
+description = "Núcleo de simulação ABM-SFC, contabilidade de soma zero e controle de canais do ecossistema ABM-SFC"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "abm-sfc-contracts",
+    "abm-sfc-io-utils",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["sfc_core*"]

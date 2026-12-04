@@ -1,0 +1,80 @@
+\section{Formalização do Modelo Econômico ABM + SFC}
+
+Consideramos uma economia aberta, heterogênea e sujeita a fricções estruturais operando em tempo discreto mensal ($t \in \{t_1, t_2, \dots, t_N\}$), inicializada a partir de um estado sintético ou calibrado em $t_0$ e composta por cinco setores institucionais interdependentes: Famílias ($H$, \texttt{HOUSEHOLDS}), Firmas Não Financeiras ($F$, \texttt{FIRMS}), Governo ($G$, \texttt{GOVERNMENT}), Sistema Financeiro e Banco Central ($B$, \texttt{BANK}) e Setor Externo ($W$, \texttt{EXTERNAL}). A escolha do passo mensal reflete a temporalidade natural de apuração da folha salarial, recolhimento tributário, pagamento de benefícios e transferências, rolagem de dívidas e faturamento recorrente, permitindo capturar defasagens reais de transmissão entre choques microeconômicos e agregados macroeconômicos sem diluir dinâmicas de curto prazo em médias anuais.
+
+Diferentemente de abordagens que tratam o fluxo circular da renda como um circuito meramente ilustrativo ou de equilíbrio instantâneo, a presente formalização exige que toda decisão de gasto, produção, financiamento, tributação ou transação externa seja acompanhada por sua contrapartida contábil explícita entre fluxos monetários e estoques patrimoniais. Em uma economia monetária e aberta, cada desembolso de um agente constitui simultaneamente receita, redução de caixa, variação de depósito bancário, assunção de passivo ou alteração de estoque físico de outro agente; desse modo, o livro-razão \textit{Stock-Flow Consistent} (\texttt{SFCLedger}) atua como guardião estrutural da identidade de soma zero, impedindo a criação ou destruição artificial de recursos por inconsistência contábil e tornando rastreáveis os pontos exatos onde surgem restrições de liquidez, acúmulo de estoques ou pressões fiscais. A Figura~\ref{fig:fluxo-circular-cinco-setores} sintetiza essa arquitetura relacional entre os cinco setores institucionais e os principais mercados da economia.
+
+\input{figures/fig_circular_flow}
+\FloatBarrier
+
+\subsection{Fatores de Produção, Mercados e Encadeamentos}
+
+Para que o circuito representado na Figura~\ref{fig:fluxo-circular-cinco-setores} opere de maneira não linear e sensível às assimetrias estruturais da economia, a capacidade produtiva das firmas é modelada em função de quatro fatores fundamentais: capital físico ($K_t$), trabalho ($L_t$, desagregado entre ocupação formal e informal), recursos naturais e insumos energéticos ($N_t$) e produtividade total dos fatores ($A_t$). A heterogeneidade microeconômica manifesta-se tanto na distribuição de renda e propensão marginal a consumir das famílias quanto na segmentação das firmas por porte (micro, pequenas, médias e grandes empresas) e setor de atividade, alterando margens de \textit{mark-up}, giro de estoques e condições de acesso ao crédito.
+
+Em nível setorial e agregado, a decisão de produção e precificação interage continuamente com os encadeamentos da matriz insumo-produto --- por meio dos quais um choque em um ramo produtivo altera custos intermediários, disponibilidade de insumos e demanda derivada de outros setores --- e com quatro mercados interligados em cada período $t$:
+\begin{enumerate}
+    \item \textbf{Mercado de Bens e Serviços:} Coordena a produção setorial (Comércio, Serviços, Indústria), a demanda de consumo das famílias, o investimento produtivo, as compras públicas e as exportações líquidas, calibrando oferta e demanda sob fricções de ajuste e atualizando o nível de preços ($P_t$) e a taxa de inflação ($\pi_t$).
+    \item \textbf{Mercado de Trabalho e Fatores:} Determina a alocação ocupacional entre emprego formal, informalidade e desemprego, o ajuste salarial em relação ao piso legal (salário mínimo), ao custo de vida e à produtividade, bem como a remuneração dos fatores de produção ($w_t$, $r^k_t$, $r^n_t$) e sua consequente distribuição funcional e pessoal da renda.
+    \item \textbf{Mercado Financeiro e Monetário:} Intermedia depósitos, reservas e operações de crédito entre famílias, firmas e instituições financeiras, responde à taxa básica de juros ($i_t$) e aos \textit{spreads} diferenciados por risco e porte empresarial, governando a liquidez, o alavancamento e a oferta de crédito ($CR_t$, $M_t$).
+    \item \textbf{Mercado Cambial e Setor Externo:} Regula exportações ($X_t$), importações de bens finais e insumos ($M^{imp}_t$), a taxa de câmbio nominal e real ($E_t$), os fluxos de capital ($CF_t$) e a posição de reservas externas ($R^*_t$), transmitindo choques internacionais de preços, demanda externa ou condições financeiras globais para o circuito doméstico.
+\end{enumerate}
+
+A articulação simultânea desses quatro mercados em cada passo mensal $t$ assegura que efeitos diretos de uma política pública --- como um reajuste do salário mínimo, uma alteração de alíquotas ou uma linha de crédito direcionada --- se desdobrem em efeitos indiretos pela cadeia insumo-produto e em efeitos induzidos pela expansão ou contração da renda e do consumo, sem perder a consistência contábil global do sistema.
+
+\subsection{Identidades Contábeis, Matriz SAM e Consistência Estoque-Fluxo (SFC)}
+Pela ótica da despesa e do fluxo circular aberto, o produto nominal satisfaz a identidade agregada:
+
+\begin{equation}
+P_t Y_t = P_t C_t + P_t I_t + P_t G_t + \left(P_t X_t - E_t P^*_t M^{imp}_t\right)
+\end{equation}
+
+onde $C_t$ representa o consumo agregado das famílias, $I_t$ o investimento bruto em capital físico e variação de estoques, $G_t$ os gastos do governo, $X_t$ as exportações e $M^{imp}_t$ as importações valoradas no preço externo $P^*_t$ e câmbio $E_t$.
+
+Na abordagem ABM + SFC, a consistência contábil exige que as somas dos agentes em cada setor respeitem a matriz de contabilidade social e o livro-razão SFC a cada passo $t$:
+
+\begin{definition}[Consistência Estoque-Fluxo (SFC) no Passo $t$]
+Seja $\mathbf{F}_t$ a matriz de fluxos monetários e financeiros entre contas institucionais e mercados no período $t$, e $\mathbf{S}_t$ o vetor de estoques de ativos e passivos ao final do período $t$. O sistema é estritamente estoque-fluxo consistente se: (i) para toda transação bilateral ou conta de liquidação, as entradas e saídas somam zero na matriz de fluxos; e (ii) a variação dos estoques financeiros e de riqueza satisfaz $\Delta \mathbf{S}_t = \mathbf{F}_t \mathbf{1} + \mathbf{CG}_t$, onde $\mathbf{CG}_t$ denota ganhos ou perdas de capital não transacionais (como reavaliação cambial ou de preço de ativos).
+\end{definition}
+
+Para a dinâmica estocástica contínua e com saltos de variáveis como a produtividade total dos fatores ($A_t$) e o acúmulo de riqueza/ativos líquidos ($B^h_t$), adotamos formulações em SDEs com processos de Wiener ($W_t$) e processos de contagem de Poisson ($N_t$):
+
+\begin{equation}
+\frac{dA_t}{A_{t-}} = \mu_A \, dt + \sigma_A \, dW^A_t + J_A \, dN^A_t
+\end{equation}
+
+\begin{equation}
+dB^h_t = \left[ (1 - \tau^w_t) w_t L_t + (1 - \tau^k_t) r^k_t K_t + i_t B^h_t + TR_t - P_t C_t - P_t I_t \right] dt + \sigma_h B^h_t \, dW^h_t
+\end{equation}
+
+onde $\mu_A$ é a taxa de deriva da produtividade, $\sigma_A$ e $\sigma_h$ são parâmetros de volatilidade difusiva, $J_A$ captura a magnitude de choques discretos (como disrupções tecnológicas ou crises abruptas) governados por $N^A_t$, $\tau^w_t$ e $\tau^k_t$ representam alíquotas de tributação sobre trabalho e capital, e $TR_t$ denota transferências governamentais.
+
+\input{tables/tab_sectors_variables}
+\FloatBarrier
+
+\subsection{Microfundamentos, Heterogeneidade e Decomposição de Impacto}
+
+Diferentemente de modelos macroeconômicos baseados em um agente representativo homogêneo e em soluções perturbativas locais em torno do estado estacionário, o motor \textit{Agent-Based Model} acoplado à contabilidade \textit{Stock-Flow Consistent} (ABM + SFC) opera sobre uma população heterogênea inicializada em $t_0$ e atualizada passo a passo ao longo do horizonte mensal ($t_1 \to t_N$). Essa representação desagregada dialoga com a economia computacional baseada em agentes \cite{tesfatsion2006, farmer2009}, com a macroeconomia de distribuições heterogêneas em tempo contínuo \cite{achdou2022} e com a tradição estoque-fluxo de Godley e Lavoie \cite{godley2012}, permitindo que fenômenos agregados --- como inflação, desemprego, informalidade, fragilidade de balanço e multiplicadores setoriais --- emerjam de regras comportamentais locais, fricções de mercado e restrições contábeis estritas.
+
+\begin{itemize}
+    \item \textbf{Distribuição de Renda, Propensão a Consumir e Informalidade:} Cada família $h \in \{1, \dots, N_H\}$ é inicializada em $t_0$ com dotação de renda, propensão marginal a consumir ($\text{MPC}_h \in (0,1]$), estoque inicial de ativos líquidos/riqueza e condição ocupacional (emprego formal, emprego informal ou desemprego). Empiricamente, distribuições de renda e riqueza exibem assimetria positiva pronunciada, com comportamento próximo ao log-normal nas faixas salariais e intermediárias e cauda superior regida por lei de potência de Pareto para os estratos de maior renda. Em consonância com evidências sobre restrições de liquidez e comportamento de consumo \cite{achdou2022}, famílias de menor renda ou em situação de informalidade tendem a apresentar maior $\text{MPC}_h$, absorvendo de imediato variações em transferências públicas, salário mínimo ou renda do trabalho, ao passo que estratos de maior renda acumulam maior parcela de poupança e ativos financeiros. Em cada mês $t_k$, a família ajusta oferta de trabalho e transição ocupacional (formalidade versus informalidade) em resposta a salários observados, piso do salário mínimo, encargos trabalhistas e condições de emprego, determinando o consumo planejado e efetivo conforme sua renda disponível e restrição de liquidez.
+
+    \item \textbf{Segmentação de Firmas, Liquidez e Cadeia Insumo-Produto:} As firmas $f \in \{1, \dots, N_F\}$ são heterogêneas quanto ao porte --- micro, pequenas e médias empresas (PMEs) versus grandes corporações --- e ao setor produtivo (\textit{Comércio}, \textit{Serviços} e \textit{Indústria}), possuindo faturamento de referência, caixa base, estoque de capital físico, produtividade e estrutura de custos própria. Na tradição de insumo-produto de Leontief e da contabilidade social de Stone \cite{stone1962}, a produção de um setor exige insumos intermediários de outros setores, capturados por coeficientes técnicos que conectam \textit{Indústria}, \textit{Serviços} e \textit{Comércio}. A distinção entre PMEs e grandes firmas é metodologicamente decisiva porque PMEs frequentemente operam com menor colchão de caixa, maior custo ou racionamento de crédito bancário em regimes de juros elevados \cite{christiano2005, smets2007} e maior sensibilidade à informalidade trabalhista, enquanto grandes firmas dispõem de maior capacidade de financiamento próprio ou de mercado e maior escala de investimento. Em cada mês, cada firma define planos de produção e preços (\textit{mark-up} sobre custos unitários de trabalho, insumos intermediários e encargos), requisita insumos na rede intersetorial, ajusta contratações ou demissões e administra seu caixa e linhas de crédito.
+
+    \item \textbf{Decomposição de Efeitos Diretos, Indiretos e Induzidos:} Quando um choque de política fiscal, monetária, salarial ou de demanda $\Delta \mathbf{z}$ atinge a economia, o impacto total sobre uma variável macroeconômica ou setorial de interesse $\mathbf{y}$ (como produto, emprego formal/informal ou massa salarial) pode ser decomposto em três canais analíticos complementares, em linha com a análise de multiplicadores setoriais e regionais do tipo IMPLAN acoplada à dinâmica ABM + SFC:
+    \begin{equation}
+    \Delta \mathbf{y}_{\text{total}} = \underbrace{\Delta \mathbf{y}_{\text{direto}}}_{\text{choque no setor/agente alvo}} + \underbrace{\Delta \mathbf{y}_{\text{indireto}}}_{\text{cadeia insumo-produto}} + \underbrace{\Delta \mathbf{y}_{\text{induzido}}}_{\text{consumo das famílias e renda}}
+    \end{equation}
+    onde $\Delta \mathbf{y}_{\text{direto}}$ mensura o efeito imediato sobre os agentes ou setores diretamente alcançados pelo impulso; $\Delta \mathbf{y}_{\text{indireto}}$ capta a propagação intersetorial ao longo das cadeias de fornecedores de insumos intermediários e bens de capital; e $\Delta \mathbf{y}_{\text{induzido}}$ reflete a segunda rodada de demanda gerada quando a variação na massa salarial, no emprego e nas transferências altera o consumo das famílias segundo seus respectivos $\text{MPC}_h$.
+\end{itemize}
+
+\paragraph{Exemplos Aplicados de Simulação e Transmissão.}
+Para ilustrar como esses microfundamentos operam na prática dentro do motor ABM + SFC, consideram-se três cenários ilustrativos:
+\begin{enumerate}
+    \item \textbf{Expansão de Transferências Focalizadas ou Reajuste do Salário Mínimo:} Um aumento de transferências direcionadas a famílias de baixa renda ou um reajuste real do salário mínimo eleva imediatamente a renda disponível de agentes com alto $\text{MPC}_h$. O efeito \textit{direto} manifesta-se na renda das famílias beneficiadas e no custo trabalhista das firmas que empregam trabalhadores no piso; o efeito \textit{indireto} propaga-se quando o \textit{Comércio} e os \textit{Serviços} ampliam pedidos de insumos intermediários junto à \textit{Indústria}; e o efeito \textit{induzido} reforça o ciclo quando a expansão da massa salarial e do emprego estimula novo consumo das famílias. Simultaneamente, o modelo permite observar se PMEs com menor caixa e maior proporção de trabalhadores informais enfrentam compressão de margem ou maior rotatividade em comparação a grandes firmas.
+    \item \textbf{Aperto Monetário e Racionamento de Crédito:} Uma elevação da taxa básica de juros encarece o crédito e contrai a liquidez intermediada pelo sistema financeiro. PMEs com menor reserva de caixa tendem a reduzir capital de giro, investimentos e contratações mais rapidamente do que grandes firmas capitalizadas, podendo elevar a transição para a informalidade ou o desemprego e reduzindo o consumo induzido subsequente, enquanto o \texttt{SFC Ledger} registra o impacto nos fluxos de juros, depósitos e inadimplência/crédito sem perda de consistência contábil.
+    \item \textbf{Choque de Produtividade ou Ruptura de Insumos:} Uma perturbação estocástica na produtividade total dos fatores ($A_t$) ou um choque de oferta em um setor intermediário altera custos unitários, prazos de entrega e preços relativos, propagando-se pela matriz insumo-produto e testando a resiliência de caixa e inventários das firmas ao longo dos meses ($t_1 \to t_N$).
+\end{enumerate}
+
+\begin{proposition}[Preservação Contábil sob Desequilíbrio Temporário]
+Se o livro-razão SFC liquida todas as transações realizadas entre famílias, firmas, governo, sistema financeiro e setor externo por meio de contas de liquidação e reservas de caixa/depósitos com soma zero, então desequilíbrios temporários nos mercados de bens ou trabalho (como excesso de oferta, escassez de insumos ou racionamento de crédito) alteram estoques de caixa, inventários ou emprego sem gerar discrepância contábil entre ativos e passivos do sistema consolidado.
+\end{proposition}

@@ -1,0 +1,123 @@
+# =====================================================================
+# 1. Byte-compiled / cache / arquivos de distribuição Python
+# =====================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+develop-eggs/
+.installed.cfg
+*.manifest
+*.spec
+*.whl
+*.tar.gz
+
+# =====================================================================
+# 2. Ambientes virtuais e gerenciadores de pacotes / dependências
+# =====================================================================
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+ENV/
+env/
+conda-meta/
+pip-log.txt
+pip-delete-this-directory.txt
+.uv/
+poetry.lock
+
+# =====================================================================
+# 3. Testes, cobertura, linters, type checkers e notebooks
+# =====================================================================
+.pytest_cache/
+.coverage
+coverage.xml
+*.cover
+*,cover
+.hypothesis/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+.flake8
+.tox/
+.nox/
+htmlcov/
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# =====================================================================
+# 4. Artefatos de simulação, dados colunares e bases locais
+# =====================================================================
+# Resultados de rodadas / Monte Carlo / varreduras paramétricas
+results/
+runs/
+outputs/
+data/raw/
+data/interim/
+data/external/
+
+# Arquivos colunares, bancos embutidos e logs pesados
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.sqlite3
+*.db
+*.csv
+*.tsv
+*.jsonl
+*.log
+*.out
+
+# Exceções: caso queira manter amostras leves ou schemas versionados
+!data/sample/
+!data/sample/*.parquet
+!data/sample/*.json
+
+# =====================================================================
+# 5. LaTeX / TexPage / compilação do artigo (ex.: pasta paper/)
+# =====================================================================
+*.aux
+*.log
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+*.dvi
+*.ps
+*.xdv
+*.bcf
+*.run.xml
+paper/build/
+_minted*
+
+# =====================================================================
+# 6. IDEs, editores e arquivos do sistema operacional
+# =====================================================================
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

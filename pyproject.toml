@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abm-sfc-macro"
+version = "0.1.0"
+description = "Hybrid Agent-Based and Stock-Flow Consistent (ABM+SFC) Macroeconomic Simulation Ecosystem"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7.0",
+    "numpy>=1.26.0",
+    "pyarrow>=16.0.0",
+    "duckdb>=1.0.0",
+    "fastapi>=0.111.0",
+    "uvicorn>=0.30.0",
+]
+
+[project.optional-dependencies]
+ml = [
+    "torch>=2.3.0",
+    "httpx>=0.27.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.5.0",
+    "mypy>=1.10.0",
+]
+
+[tool.setuptools.packages.find]
+where = [
+    "libs/contracts/src",
+    "libs/sfc-core/src",
+    "libs/io-utils/src",
+    "sdks/python-client/src",
+    "services/scenario-generator/src",
+    "services/economic-engine/src",
+    "services/economic-scenario/src",
+    "services/economic-explorer/backend",
+    "services/einn-surrogate/src",
+    "services/llm-analyst/src",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+    "services/scenario-generator/tests",
+    "services/economic-engine/tests",
+    "services/economic-scenario/tests",
+]
+addopts = "-ra -q"

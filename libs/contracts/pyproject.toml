@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abm-sfc-contracts"
+version = "0.1.0"
+description = "Contratos de dados, schemas e modos de execução do ecossistema ABM-SFC"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7.0",
+    "pyarrow>=16.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["contracts*"]
