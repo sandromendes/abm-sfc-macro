@@ -202,13 +202,13 @@ pip install -e . \
 
 ---
 
-## 5. Ajustes de Compatibilidade e Orquestração no Windows
+## 5. Ajustes de Compatibilidade, Testes e Orquestração no Windows
 
-Durante a integração do monorepo em Python 3.14 no Windows, os seguintes pontos foram consolidados para garantir execução determinística sem falhas de importação ou conversão de tipos:
+Durante a integração do monorepo em Python 3.14 no Windows, os seguintes pontos foram consolidados para garantir execução determinística, cobertura de testes e estabilidade de tipos:
 
-1. **Exportações em `libs\io_utils\src\io_utils\__init__.py`:**
+1. **Exportações e compatibilidade em `libs\io_utils\src\io_utils\__init__.py`:**
 * Reexporta `SeedMap`, `SeedRegistry`, `SubstreamRNGPool`, `StreamingParquetSink` e `write_table_atomic` a partir de `.seed_registry` e `.parquet_io`.
-* Expõe `make_rng(seed)` (baseado em `PCG64`) e `derive_scenario_seeds(...)` (aceitando `scenario_ids`/`scenarios` e `n_seeds`/`replicates` e retornando um dicionário compatível com `ExperimentMetadata` e PyArrow `int64` via máscara `& 0x7FFF_FFFF_FFFF_FFFF`).
+* Expõe `make_rng(seed)` (baseado em `PCG64`) e `derive_scenario_seeds(...)` (aceitando `scenario_ids`/`scenarios` e `n_seeds`/`replicates` e retornando um dicionário compatível com `ExperimentMetadata` e PyArrow `int64` via máscara `& 0x7FFF_FFFF_FFFF_FFFF`, evitando `TypeError` de assinatura, `ValidationError` de `dict` no Pydantic e `OverflowError` na conversão de inteiros grandes para `int64`).
 
 
 2. **Imports atualizados para `io_utils`:**
@@ -217,6 +217,10 @@ Durante a integração do monorepo em Python 3.14 no Windows, os seguintes ponto
 
 3. **Validação de ambiente sem quebras de aspas no PowerShell:**
 * Em `Assert-PythonEnvironment` dentro de `scripts\run_simulation.ps1`, envie o script de verificação via *here-string* por `stdin` (`$checkCode | python -`) em vez de `python -c` com aspas aninhadas, e valide `$LASTEXITCODE` por meio de `Invoke-Checked` para interromper o pipeline imediatamente em caso de erro.
+
+
+4. **Suíte de testes automatizados (`pytest -v`):**
+* Valida a integração ponta a ponta (`tests\integration\test_end_to_end_pipeline.py::test_end_to_end_t0_sim_parquet_duckdb`) e os testes de propriedade contábil e de sementes (`tests\property\test_sfc_and_seeds.py`), confirmando geração de $t_0$, execução de varreduras de cenários, reprodutibilidade determinística de sementes e gravação/consulta em Parquet e DuckDB.
 
 
 
@@ -466,7 +470,7 @@ Ou utilize o orquestrador PowerShell:
 
 ### Etapa 4: Auditar os Resultados e Consultar via DuckDB
 
-Verifique o `sfc_max_abs_imbalance` em `metadata.json` e consulte os arquivos Parquet diretamente com DuckDB:
+Verifique o `sfc_max_abs_imbalance` em `metadata.json` e consulte os arquivos Parquet diretamente com DuckDB (sem precisar entrar na pasta de resultados; utilize *here-string* `| python -` no PowerShell para evitar conflito de aspas ou cmdlets):
 
 ```powershell
 @'
@@ -486,6 +490,15 @@ print(con.sql(f"SELECT COUNT(*) AS rows, COUNT(DISTINCT scenario_id) AS n_scenar
 print("\nResumo snapshots.parquet:")
 print(con.sql(f"SELECT COUNT(*) AS rows FROM read_parquet('{exp_dir / \"snapshots.parquet\"}')").df())
 '@ | python -
+
+```
+
+Caso utilize o CLI interativo do DuckDB (`duckdb`), você também pode executar consultas SQL diretamente sobre o caminho do arquivo Parquet:
+
+```sql
+DESCRIBE SELECT * FROM 'data/results/exp_baseline/metrics.parquet';
+DESCRIBE SELECT * FROM 'data/results/exp_baseline/snapshots.parquet';
+SELECT COUNT(*) AS total_rows FROM 'data/results/exp_baseline/metrics.parquet';
 
 ```
 
