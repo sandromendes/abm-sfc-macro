@@ -1,5 +1,11 @@
 # `abm-sfc-macro`: Ambiente Macroeconômico Virtual Controlado Híbrido (ABM + SFC + SDE + EINNs + LLMs)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.0000000.svg)](https://doi.org/10.5281/zenodo.0000000)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0009--0909--7391-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0009-0909-7391)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-teal.svg)](#licença-e-governança-de-ciência-aberta)
+[![FAIR Principles](https://img.shields.io/badge/Research_Software-FAIR_Compliant-blueviolet.svg)](#reprodutibilidade-científica-e-princípios-fair)
+
 ---
 
 ## 1. Resumo Científico e Escopo da Investigação
