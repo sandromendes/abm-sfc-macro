@@ -387,12 +387,21 @@ Caso utilize este código, a arquitetura metodológica ou os artefatos experimen
 
 ## 10. Autor e Governança
 
-* **Autor:** José Sandro Rogério Mendes de Araújo
-* **ORCID:** [0009-0009-0909-7391](https://orcid.org/0009-0009-0909-7391)
-* **Repositório Oficial:** [github.com/sandromendes/abm-sfc-macro](https://www.google.com/search?q=https://github.com/sandromendes/abm-sfc-macro)
+- **Autor e Titular dos Direitos Autorais:** José Sandro Rogério Mendes de Araújo
+- **Identificador Persistente (ORCID):** [0009-0009-0909-7391](https://orcid.org/0009-0009-0909-7391)
+- **Repositório Canônico:** [github.com/sandromendes/abm-sfc-macro](https://github.com/sandromendes/abm-sfc-macro)
+- **Arquivamento e Precedência:** *Concept DOI* `10.5281/zenodo.24846830` e DOI da versão `v0.1.0-alpha` `10.5281/zenodo.24846832` (Zenodo).
 
-### Licença e Governança de Ciência Aberta
+### Licenciamento e Condições de Uso
 
-* **Código-fonte:** distribuído sob os termos da licença **MIT** (conforme arquivo `LICENSE`), exigindo a preservação do aviso de copyright e a atribuição de autoria original.
-* **Manuscrito científico, diagramas e documentação:** disponibilizados sob a licença **Creative Commons Atribuição - Não Comercial 4.0 Internacional (CC BY-NC 4.0)**, exigindo atribuição explícita ao autor e ao DOI correspondente e vedando o uso comercial sem autorização prévia.
-* **Proteção de autoria e precedência:** a autoria é rastreável por meio do histórico de versões no GitHub, do identificador **ORCID** do autor e do registro arquivado no **Zenodo** com **DOI** persistente.
+- **Código-Fonte:** Distribuído sob a licença **MIT** (conforme arquivo `LICENSE`). A permissão de uso, cópia, modificação e distribuição—inclusive comercial—fica estritamente condicionada à **preservação integral do aviso de *copyright*** e do texto da licença MIT em todas as cópias ou partes substanciais do software. A licença MIT **não** concede licença implícita ou expressa sobre marcas, nomes institucionais ou direitos morais de autoria.
+- **Manuscrito Científico, Diagramas, Matrizes e Documentação (`paper/`, `docs/` e `README.md`):** Disponibilizados sob a licença **Creative Commons Atribuição — Não Comercial 4.0 Internacional (CC BY-NC 4.0)**, salvo indicação expressa em contrário. Qualquer reprodução, tradução, adaptação ou distribuição exige:
+  1. **Atribuição integral** ao autor (**José Sandro Rogério Mendes de Araújo**), ao título do trabalho, ao repositório canônico e ao **DOI** correspondente;
+  2. **Indicação clara de modificações**, caso o material tenha sido alterado;
+  3. **Vedação ao uso comercial** (direto ou indireto) sem autorização prévia e expressa do titular dos direitos autorais.
+
+### Integridade Acadêmica, Precedência e Combate a Cópias Indevidas
+
+- **Direitos Morais e Combate ao Plágio:** Nos termos da legislação autoral aplicável (incluindo a Lei nº 9.610/1998 e a Convenção de Berna), os **direitos morais de autoria** são inalienáveis e irrenunciáveis. É expressamente vedada a omissão do nome do autor, a falsa atribuição de autoria, a remoção de metadados de citação (`CITATION.cff`, cabeçalhos e comentários de autoria) ou a apresentação de trechos conceituais, arquiteturais, textuais ou experimentais deste trabalho como produção própria sem citação acadêmica adequada.
+- **Prova de Anterioridade e Rastreabilidade:** A precedência temporal, a integridade das versões e a autoria são auditáveis publicamente por meio do histórico criptográfico de *commits* e *tags* no GitHub, do registro **ORCID** e dos depósitos imutáveis arquivados no **Zenodo** com **DOI**.
+- **Limitação de Responsabilidade Científica:** Este ambiente constitui ferramenta de pesquisa e simulação controlada; o autor não se responsabiliza por interpretações econômicas, decisões de política pública ou aplicações operacionais realizadas por terceiros fora das premissas metodológicas e das limitações declaradas em cada versão.
