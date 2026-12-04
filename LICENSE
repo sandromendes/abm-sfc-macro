@@ -1,0 +1,207 @@
+================================================================================
+ABM-SFC-MACRO — DUAL / SPLIT RESEARCH & SOFTWARE LICENSE
+LICENÇA DUPLA / SEGMENTADA PARA SOFTWARE E PESQUISA CIENTÍFICA
+================================================================================
+
+Copyright (c) 2026 José Sandro Rogério Mendes de Araújo
+ORCID: https://orcid.org/0009-0009-0909-7391
+
+Este repositório ("abm-sfc-macro") contém tanto infraestrutura de software e
+código-fonte quanto manuscritos acadêmicos, formulações metodológicas,
+diagramas, tabelas, configurações experimentais e documentação científica.
+Para atender à natureza híbrida de software de pesquisa e produção acadêmica,
+este arquivo LICENSE aplica regimes distintos por categoria de artefato,
+exigindo em todos os casos a preservação dos avisos de autoria e a atribuição
+explícita de crédito ao autor original.
+
+This repository ("abm-sfc-macro") contains both software infrastructure and
+source code as well as academic manuscripts, methodological formulations,
+diagrams, tables, experimental configurations, and scientific documentation.
+To reflect the hybrid nature of research software and scholarly output, this
+LICENSE applies distinct regimes by artifact category, requiring in all cases
+the preservation of copyright notices and explicit attribution to the original
+author.
+
+--------------------------------------------------------------------------------
+SUMÁRIO / OVERVIEW
+--------------------------------------------------------------------------------
+1. Código-Fonte, Pacotes, Scripts e Infraestrutura de Software -> Licença MIT
+   Source Code, Packages, Scripts & Software Infrastructure   -> MIT License
+
+2. Manuscrito Científico, Documentação, Figuras e Materiais Acadêmicos
+   -> Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+   Academic Manuscript, Documentation, Figures & Scholarly Materials
+   -> Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+
+3. Dados Sintéticos, Resultados de Simulação e Artefatos Experimentais
+   Synthetic Data, Simulation Outputs & Experimental Artifacts
+
+4. Atribuição Acadêmica, Integridade Científica e Isenção de Responsabilidade
+   Academic Attribution, Scientific Integrity & Disclaimer
+
+--------------------------------------------------------------------------------
+PART I — SOURCE CODE & SOFTWARE INFRASTRUCTURE (MIT LICENSE)
+PARTE I — CÓDIGO-FONTE E INFRAESTRUTURA DE SOFTWARE (LICENÇA MIT)
+--------------------------------------------------------------------------------
+Applies to / Aplica-se a: source code files, Python packages/libraries/services,
+configuration schemas, build/orchestration scripts, and automated tests
+(excluding scholarly prose in paper/, narrative documentation, and figures).
+
+MIT License
+
+Copyright (c) 2026 José Sandro Rogério Mendes de Araújo
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- Tradução de referência em Português (o texto em inglês acima prevalece ---
+--- para fins da licença MIT padrão; ambos exigem atribuição e copyright) ---
+
+Licença MIT
+
+Direitos Autorais (c) 2026 José Sandro Rogério Mendes de Araújo
+
+É concedida permissão, gratuitamente, a qualquer pessoa que obtenha uma cópia
+deste software e dos arquivos de documentação associados (o "Software"), para
+lidar com o Software sem restrição, incluindo, sem limitação, os direitos de
+usar, copiar, modificar, fundir, publicar, distribuir, sublicenciar e/ou vender
+cópias do Software, e permitir que pessoas a quem o Software seja fornecido o
+façam, sujeito às seguintes condições:
+
+O aviso de direitos autorais acima e este aviso de permissão devem ser incluídos
+em todas as cópias ou partes substanciais do Software.
+
+O SOFTWARE É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA", SEM GARANTIA DE QUALQUER
+TIPO, EXPRESSA OU IMPLÍCITA, INCLUINDO, MAS NÃO SE LIMITANDO A, GARANTIAS DE
+COMERCIALIZAÇÃO, ADEQUAÇÃO A UMA FINALIDADE ESPECÍFICA E NÃO VIOLAÇÃO. EM
+NENHUM CASO OS AUTORES OU DETENTORES DOS DIREITOS AUTORAIS SERÃO RESPONSÁVEIS
+POR QUALQUER RECLAMAÇÃO, DANOS OU OUTRA RESPONSABILIDADE, SEJA EM AÇÃO DE
+CONTRATO, DELITO OU DE OUTRA FORMA, DECORRENTE DE, FORA DE OU EM CONEXÃO COM O
+SOFTWARE OU O USO OU OUTRAS NEGOCIAÇÕES NO SOFTWARE.
+
+--------------------------------------------------------------------------------
+PART II — ACADEMIC MANUSCRIPT, DOCUMENTATION & FIGURES (CC BY-NC 4.0)
+PARTE II — MANUSCRITO CIENTÍFICO, DOCUMENTAÇÃO E FIGURAS (CC BY-NC 4.0)
+--------------------------------------------------------------------------------
+Applies to / Aplica-se a: LaTeX manuscript sources (paper/), scientific text,
+methodological narratives, Markdown guides/documentation, diagrams, charts,
+and figures, unless explicitly stated otherwise.
+
+Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+
+English Summary & Full Legal Deed Reference:
+This work is licensed under the Creative Commons Attribution-NonCommercial 4.0
+International License. You are free to:
+- Share — copy and redistribute the material in any medium or format;
+- Adapt — remix, transform, and build upon the material.
+
+Under the following terms:
+- Attribution — You must give appropriate credit to José Sandro Rogério Mendes
+  de Araújo (including ORCID 0009-0009-0909-7391, repository/release reference,
+  and DOI when assigned), provide a link to the license, and indicate if
+  changes were made. You may do so in any reasonable manner, but not in any way
+  that suggests the licensor endorses you or your use.
+- NonCommercial — You may not use the material for commercial purposes without
+  prior written permission from the author.
+- No additional restrictions — You may not apply legal terms or technological
+  measures that legally restrict others from doing anything the license permits.
+
+Full license text / Texto integral da licença:
+https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+Resumo em Português (CC BY-NC 4.0):
+Esta obra está licenciada sob a Licença Creative Commons Atribuição -
+Não Comercial 4.0 Internacional. Você tem o direito de:
+- Compartilhar — copiar e redistribuir o material em qualquer suporte ou
+  formato;
+- Adaptar — remixar, transformar e criar a partir do material.
+
+De acordo com os seguintes termos:
+- Atribuição — Você deve dar o crédito apropriado a José Sandro Rogério Mendes
+  de Araújo (incluindo o ORCID 0009-0009-0909-7391, referência ao repositório ou
+  versão/release e o DOI quando emitido), fornecer um link para a licença e
+  indicar se foram feitas alterações. Você deve fazê-lo de qualquer maneira
+  razoável, mas não de modo que sugira que o licenciante apoia você ou o seu
+  uso.
+- Não Comercial — Você não pode utilizar o material para fins comerciais sem
+  autorização prévia e expressa do autor.
+- Sem restrições adicionais — Você não pode aplicar termos jurídicos ou medidas
+  tecnológicas que restrinjam legalmente outros de fazerem qualquer coisa que a
+  licença permita.
+
+--------------------------------------------------------------------------------
+PART III — SIMULATION DATA, EXPERIMENTAL ARTIFACTS & CALIBRATION STATUS
+PARTE III — DADOS DE SIMULAÇÃO, ARTEFATOS EXPERIMENTAIS E STATUS DE CALIBRAÇÃO
+--------------------------------------------------------------------------------
+[PT]
+1. Natureza de Simulação Controlada: Os modelos, parâmetros, sementes e saídas
+   geradas (como arquivos Parquet, snapshots, métricas agregadas e metadados)
+   representam simulações em ambiente computacional controlado e não constituem
+   aconselhamento financeiro, econômico, fiscal, de investimento ou de política
+   pública vinculante.
+2. Versões Preliminares / Em Calibração: Versões marcadas como pré-lançamento,
+   alpha, beta ou em fase de calibração podem conter parâmetros provisórios,
+   ajustes metodológicos em andamento ou restrições contábeis/numéricas sob
+   investigação. Pesquisadores e leitores devem verificar a versão (tag/release)
+   e o DOI específico antes de citar ou reutilizar resultados numéricos.
+3. Atribuição de Dados e Derivados: Qualquer publicação, tese, dissertação,
+   artigo, relatório ou software derivado que utilize ou se baseie neste trabalho
+   deve citar formalmente o autor e o identificador persistente (DOI /
+   CITATION.cff).
+
+[EN]
+1. Controlled Simulation Nature: The models, parameters, seeds, and generated
+   outputs (such as Parquet files, snapshots, aggregated metrics, and metadata)
+   represent controlled computational simulations and do not constitute
+   financial, economic, fiscal, investment, or binding public policy advice.
+2. Pre-release / Calibration Status: Versions marked as pre-release, alpha,
+   beta, or under calibration may contain provisional parameters, ongoing
+   methodological adjustments, or accounting/numerical constraints under
+   investigation. Researchers and readers must verify the specific version
+   (tag/release) and DOI before citing or reusing numerical results.
+3. Attribution of Data and Derivatives: Any publication, thesis, dissertation,
+   article, report, or derivative software that uses or builds upon this work
+   must formally cite the author and persistent identifier (DOI /
+   CITATION.cff).
+
+--------------------------------------------------------------------------------
+PART IV — AUTHORSHIP INTEGRITY & DISCLAIMER OF LIABILITY
+PARTE IV — INTEGRIDADE DE AUTORIA E ISENÇÃO DE RESPONSABILIDADE
+--------------------------------------------------------------------------------
+[PT]
+- A autoria original e a precedência cronológica deste trabalho são
+  rastreáveis pelo histórico de versões do repositório, metadados de autoria,
+  identificador ORCID (0009-0009-0909-7391) e registros arquivados com DOI
+  (por exemplo, via GitHub e Zenodo).
+- A remoção ou adulteração de avisos de direitos autorais, atribuições de
+  autoria ou identificadores de origem viola os termos desta licença.
+- O autor não se responsabiliza por danos diretos, indiretos, incidentais,
+  especiais ou consequenciais, perda de dados, lucros cessantes ou interrupção
+  de atividades decorrentes do uso ou da incapacidade de uso deste repositório.
+
+[EN]
+- Original authorship and chronological precedence of this work are traceable
+  through repository version history, authorship metadata, ORCID identifier
+  (0009-0009-0909-7391), and archived records with a DOI (e.g., via GitHub
+  and Zenodo).
+- Removing or tampering with copyright notices, attribution statements, or
+  provenance identifiers violates the terms of this license.
+- The author shall not be liable for any direct, indirect, incidental, special,
+  or consequential damages, data loss, lost profits, or business interruption
+  arising out of the use or inability to use this repository.
+================================================================================
